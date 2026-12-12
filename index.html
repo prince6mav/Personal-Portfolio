@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prince Mavinga - Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="CSS/stylesheet.CSS" />
+  <style>
+    /* Compact thumbnail sizing & left alignment */
+    .featured-frame img {
+      max-height: 280px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .about-photo img {
+      max-height: 260px;
+      width: auto;
+      max-width: 100%;
+      object-fit: cover;
+    }
+
+    .card-media {
+      max-height: 220px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.5rem;
+    }
+
+    .card-media img {
+      max-height: 210px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      cursor: pointer;
+    }
+
+    .card-media-pair img {
+      max-width: 48%;
+      max-height: 200px;
+      object-fit: contain;
+      cursor: pointer;
+    }
+
+    /* Left-align card copy, metadata, and captions */
+    .project-card,
+    .card-body,
+    .card-body h3,
+    .card-body p,
+    .meta-list,
+    .meta-list div,
+    .meta-list dt,
+    .meta-list dd,
+    .featured-frame figcaption {
+      text-align: left;
+    }
+
+    /* Smaller hero heading */
+    .hero-copy h1 {
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
+      line-height: 1.25;
+    }
+
+    /* Clickable image lightbox modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 1000;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: min(92vw, 900px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border: 2px solid #ffffff;
+      background: #111111;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -2.25rem;
+      right: 0;
+      background: #ffffff;
+      color: #000000;
+      border: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-mark">PRINCE MAVINGA</a>
+      <nav aria-label="Primary Navigation" class="site-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact &amp; Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOMEPAGE / HERO -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal Design Portfolio</p>
+          <h1>Hello, I am Prince Mavinga, and I'm a student at Illinois State University, pursuing a Bachelors of Fine Arts in Graphic Design!</h1>
+          <p class="lead">
+            I create across print, branding, and motion, drawing inspiration from music, fashion, gaming, and culture
+          </p>
+          <div class="actions">
+            <a href="#portfolio" class="btn btn-primary">Explore Work</a>
+            <a href="#contact" class="btn btn-secondary">Resume &amp; Contact</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <figure class="featured-frame">
+            <img
+              src="images/mavingamovieposter.png"
+              alt="Alternative film poster for Perfect Blue featuring shattered glass and blue and red tones"
+            />
+            <figcaption>Featured Print Piece - Perfect Blue (ART 351A29 003)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section id="about" class="section section-alt">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <img
+            src="images/IMG_2369 2.JPG"
+            alt="Portrait of Prince Mavinga"
+          />
+        </div>
+        <div class="about-content">
+          <p class="eyebrow">About</p>
+          <h2>Background, Interests &amp; Philosophy</h2>
+          <p>
+            I'm a creative who enjoys exploring fashion, branding, typography, and visual storytelling, including design work for brands like MW. Music, gaming, football ("soccer"), and culture influence my creations the most. I like experimenting with different ideas and believe good design should have personality, and communicate something meaningful, wether it's the message or the uniqueness
+          </p>
+          <blockquote class="philosophy">
+            &ldquo;Design should make people feel or think something without having to explain everything. not everything needs to be explained&rdquo;
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PORTFOLIO / GALLERY -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Selected Works</p>
+            <h2>Portfolio</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all">All (4)</button>
+            <button type="button" class="filter-btn" data-filter="print">Print Design (3)</button>
+            <button type="button" class="filter-btn" data-filter="motion">Motion / Brand Visuals (1)</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- PRINT DESIGN 01 -->
+          <article class="project-card" data-category="print">
+            <div class="card-media">
+              <img
+                src="images/mavingamovieposter.png"
+                alt="Perfect Blue poster design with fractured glass motif"
+              />
+            </div>
+            <div class="card-body">
+              <span class="tag">Print Design</span>
+              <h3>Perfect Blue - Post-Screening Poster</h3>
+              <p>
+                Poster created after watching Satoshi Kon&rsquo;s <em>Perfect Blue</em>,
+                using fractured glass lines, deep blue tones, crimson accents, and
+                distorted typography to reflect shifting identity and tension.
+              </p>
+              <dl class="meta-list">
+                <div><dt>Class</dt><dd>ART 351A29 003</dd></div>
+                <div><dt>Date</dt><dd>Spring 2026</dd></div>
+                <div><dt>Program</dt><dd>Adobe Photoshop</dd></div>
+                <div><dt>Size</dt><dd>[e.g., 18&quot; &times; 24&quot;]</dd></div>
+                <div><dt>Role</dt><dd>Designer</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- PRINT DESIGN 02 -->
+          <article class="project-card" data-category="print">
+            <div class="card-media card-media-pair">
+              <img
+                src="images/newtagger.png"
+                alt="Garment tag front graphic for the 2026 failure collection"
+              />
+              <img
+                src="images/tagggfro.png"
+                alt="Garment tag reverse graphic with green block letters and black script"
+              />
+            </div>
+            <div class="card-body">
+              <span class="tag">Print Design</span>
+              <h3>&ldquo;failure&rdquo; Collection - Garment Tag Graphics</h3>
+              <p>
+                Two-sided clothing tag designs created for MW Soulja&rsquo;s 2026 &ldquo;Failure&rdquo; collection, combining bold typography, numeric codes, and contrasting tones of crimson, gold, green, and black.
+              </p>
+              <dl class="meta-list">
+                <div><dt>Context</dt><dd>MW Soulja</dd></div>
+                <div><dt>Date</dt><dd>2026</dd></div>
+                <div><dt>Program</dt><dd>Adobe Photoshop</dd></div>
+                <div><dt>Size</dt><dd>5 x 18 in</dd></div>
+                <div><dt>Role</dt><dd>Designer</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- PRINT DESIGN 03 -->
+          <article class="project-card" data-category="print">
+            <div class="card-media">
+              <img
+                src="images/FCBSWISS.png"
+                alt="Swiss grid layout celebrating FC Barcelona 75th anniversary with halftone crest portrait and blue, crimson, and gold blocks"
+              />
+            </div>
+            <div class="card-body">
+              <span class="tag">Print Design</span>
+              <h3>FC Barcelona 75th Aniversari - Swiss Grid Layout</h3>
+              <p>
+                Swiss-style editorial design celebrating FC Barcelona&rsquo;s 75th anniversary (1899&ndash;1974), using structured layouts, and clean typography
+              </p>
+              <dl class="meta-list">
+                <div><dt>Class</dt><dd>ART 216</dd></div>
+                <div><dt>Date</dt><dd>Spring 2026</dd></div>
+                <div><dt>Role</dt><dd>Designer</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- MOTION / BRAND VISUALS 01 -->
+          <article class="project-card" data-category="motion">
+            <div class="card-media card-media-pair">
+              <img
+                src="images/us1cc.png"
+                alt="Flag stripe visual with blue skull and crossbones circles and mwsoulja.com text"
+              />
+              <img
+                src="images/uscc.png"
+                alt="Flag stripe visual with blue lion crest, Par L'Epreuve Vers La Gloire text, and crosses"
+              />
+            </div>
+            <div class="card-body">
+              <span class="tag">Motion / Brand Visuals</span>
+              <h3>&ldquo;Par L&rsquo;Epreuve Vers La Gloire&rdquo; - Short Brand Video Visuals</h3>
+              <p>
+                Created visuals for a short brand video, combining striped flag like patterns
+              </p>
+              <dl class="meta-list">
+                <div><dt>Context</dt><dd>MW Soulja Brand Video</dd></div>
+                <div><dt>Date</dt><dd>2026</dd></div>
+                <div><dt>Program</dt><dd>Adobe Photoshop</dd></div>
+                <div><dt>Role</dt><dd>Designer</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT & RESUME -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact-grid">
+        <div class="resume-box">
+          <p class="eyebrow">Resume Snapshot</p>
+          <h2>Experience &amp; Skills</h2>
+          <ul class="resume-list">
+            <li>
+              <strong>Graphic Design</strong> - Illinois State
+            </li>
+            <li>
+              <strong>Brand &amp; Apparel Design</strong> - MW Soulja
+            </li>
+            <li>
+              <strong>Core Skills:</strong> [Adobe Photoshop, Illustrator, InDesign, HTML, CSS, Print &amp; Web Layout]
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-box">
+          <p class="eyebrow">Get In Touch</p>
+          <h2>Contact &amp; Links</h2>
+          <p>
+            Open to design opportunities, collaborations, and questions about my
+            work.
+          </p>
+          <ul class="social-links">
+            <li><strong>Email:</strong> <a href="mailto:jyhzy6@gmail.com">jyhzy6@gmail.com</a></li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/prince6mav" target="_blank" rel="noopener noreferrer">github.com/prince6mav</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/prince-mavinga-a61654326/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/prince-mavinga-a61654326/</a></li>
+            <li><strong>WebSite:</strong> <a href="https://mwsoulja.com" target="_blank" rel="noopener noreferrer">mwsoulja.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Prince Mavinga. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded artwork preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        projectCards.forEach((card) => {
+          const matches = filter === 'all' || card.dataset.category === filter;
+          card.style.display = matches ? '' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Lightbox for clicking project thumbnails
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeBtn = document.querySelector('.lightbox-close');
+
+    document.querySelectorAll('.card-media img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('is-open');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightboxImg.src = '';
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

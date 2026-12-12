@@ -1,0 +1,367 @@
+/* Optional: Add 'Archivo Black' in index.html Google Fonts link for heavier block display */
+:root {
+  --bg: #F4F1EA;
+  --surface: #FFFFFF;
+  --surface-dark: #0D0D0F;
+  --crimson: #9E1128;
+  --crimson-deep: #6E0A1B;
+  --cobalt: #11438A;
+  --gold: #F2C438;
+  --green: #129E42;
+  --ink: #0D0D0F;
+  --ink-muted: #4A4843;
+  --border: #0D0D0F;
+  --border-subtle: #D5CFC2;
+
+  --font-display: 'Archivo Black', 'Space Grotesk', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  /* Subtle architectural grid inspired by print registration & spec sheets */
+  background-image:
+    linear-gradient(to right, rgba(13, 13, 15, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 13, 15, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(158, 17, 40, 0.08);
+  color: var(--crimson);
+  padding: 0.1rem 0.35rem;
+}
+
+.container {
+  width: min(1180px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* SIGNATURE STRIPE BAR (NOD TO FLAG GRAPHICS) */
+body::before {
+  content: "";
+  display: block;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--crimson) 0 28px,
+    var(--bg) 28px 56px,
+    var(--cobalt) 56px 84px,
+    var(--gold) 84px 112px
+  );
+  border-bottom: 2px solid var(--border);
+}
+
+/* HEADER */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface-dark);
+  color: var(--surface);
+  border-bottom: 2px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-mark::before {
+  content: "9 // 2026";
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--surface);
+  background: var(--crimson);
+  padding: 0.18rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid transparent;
+  color: #D8D4CA;
+  transition: all 0.15s ease;
+}
+
+.site-nav a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(242, 196, 56, 0.08);
+}
+
+/* SECTIONS & TYPOGRAPHY */
+.section {
+  padding: 4.75rem 0;
+}
+
+.section-alt {
+  background: var(--crimson);
+  color: var(--surface);
+  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+}
+
+.eyebrow {
+  margin: 0 0 0.65rem;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.55rem;
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.section-alt .eyebrow {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.1rem);
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+}
+
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+/* BUTTONS */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--border);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--border);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+.btn-primary {
+  background: var(--crimson);
+  color: var(--surface);
+}
+
+.btn-primary:hover {
+  background: var(--cobalt);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.section-alt .btn-primary {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.section-alt .btn-primary:hover {
+  background: var(--surface);
+}
+
+/* HERO */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.lead {
+  margin: 1.15rem 0 0;
+  color: var(--ink-muted);
+  font-size: 1.08rem;
+  max-width: 54ch;
+}
+
+.featured-frame {
+  margin: 0;
+  background: var(--surface-dark);
+  color: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 8px 8px 0 var(--crimson);
+  padding: 0.85rem;
+}
+
+.featured-frame img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  background: #080B12;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.featured-frame figcaption {
+  margin-top: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+/* ABOUT (CRIMSON PANEL INSPIRED BY GARMENT TAGS) */
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.about-photo {
+  background: var(--surface-dark);
+  padding: 0.65rem;
+  border: 2px solid var(--border);
+  box-shadow: 8px 8px 0 var(--border);
+}
+
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #1A1A1E;
+}
+
+.about-content p {
+  margin-top: 1.1rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.05rem;
+}
+
+.philosophy {
+  margin: 1.65rem 0 0;
+  padding: 1rem 1.25rem;
+  background: var(--surface-dark);
+  border-left: 5px solid var(--gold);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--gold);
+}
+
+/* PORTFOLIO */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text
